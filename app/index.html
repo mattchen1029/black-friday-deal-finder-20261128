@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Beacon — Black Friday 2026, checked deals</title>
+<meta name="description" content="Black Friday and Cyber Monday deals, each price checked on November 28, 2026 at the named store, with an honest verdict on whether it is really a deal.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Black Friday 2026 · Cyber Monday Nov 30</p>
+    <h1>Deal Beacon</h1>
+    <p class="tagline">Real deals, checked today — with an honest verdict on each one.</p>
+    <dl class="stats">
+      <div><dt>Deals</dt><dd id="stat-deals">—</dd></div>
+      <div><dt>Stores</dt><dd id="stat-stores">—</dd></div>
+      <div><dt>Average cut</dt><dd id="stat-avg">—</dd></div>
+      <div><dt>New lows</dt><dd id="stat-lows">—</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <div id="list-view">
+    <section class="controls" aria-label="Find a deal">
+      <div class="control-row">
+        <label class="search-box">Search
+          <input id="search" type="search" placeholder="Try “airpods”, “sony tv”, “vacuum”…" autocomplete="off">
+        </label>
+        <label>Store
+          <select id="store"></select>
+        </label>
+        <label>Min. discount
+          <select id="min-discount">
+            <option value="0">Any discount</option>
+            <option value="20">20% off or more</option>
+            <option value="30">30% off or more</option>
+            <option value="40">40% off or more</option>
+            <option value="50">50% off or more</option>
+          </select>
+        </label>
+        <label>Verdict
+          <select id="signal"></select>
+        </label>
+        <label>Sort by
+          <select id="sort">
+            <option value="discount">Biggest discount</option>
+            <option value="saved">Biggest saving ($)</option>
+            <option value="price">Lowest price</option>
+            <option value="signal">Best verdict first</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+        <button id="clear" type="button">Clear filters</button>
+      </div>
+      <div id="category-chips" class="chips" role="group" aria-label="Category"></div>
+      <p id="count" class="count" aria-live="polite"></p>
+    </section>
+    <section id="results" aria-live="polite"></section>
+  </div>
+  <div id="detail-view" hidden></div>
+</main>
+
+<footer class="wrap">
+  <p id="checked-note"></p>
+  <p>Deal Beacon is an independent roundup, not affiliated with Amazon, Best Buy, Target or Walmart. Store links go to the store's own search for the product — the price on the store's page is the one that counts. Deals end when the stores end them; several run through Cyber Monday, November 30.</p>
+</footer>
+</body>
+</html>
